@@ -1,17 +1,31 @@
 # Contact email function
 
-The contact form submits to `/.netlify/functions/send-contact-email`. Netlify
-discovers the function in its default `netlify/functions/` directory.
+The contact form submits to `/.netlify/functions/send-contact-email`. The
+`netlify.toml` configuration builds the Next.js site and deploys the function
+from `netlify/functions/`.
 
-Set these environment variables in the Netlify site configuration:
+The function sends through Resend from `noreply@lilianne-dorais.com` to
+`lilianne.dorais.ac@hotmail.com`. The visitor's email is used as the reply-to
+address.
 
-- `RESEND_API_KEY`: the API key from Resend.
-- `RESEND_FROM_EMAIL`: a sender address on a domain verified with Resend.
-- `CONTACT_TO_EMAIL`: the recipient inbox (`lilianne.dorais.ac@hotmail.com`).
+In Netlify's environment settings, add `RESEND_API_KEY` with **Functions** scope
+for production and any deploy previews where email should work, then redeploy.
+Verify `lilianne-dorais.com` in Resend before sending. Optionally set
+`RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` in the same scope to override the
+default addresses.
 
-Keep the API key private. To test the form locally with Netlify Functions, run
-the site through the Netlify CLI (`netlify dev`) and provide the same variables
-in the local environment.
+For local development, copy `.env.example` to `.env.local`, enter the API key
+there, and run the site through the Netlify CLI (`netlify dev`) so the function
+is available. `pnpm dev` alone does not run Netlify Functions.
+
+Never commit `.env.local` or put the API key in source code. `.gitignore`
+ignores `.env*` files while allowing the key-free `.env.example` template.
+
+Run the function tests without sending real email (Node.js 22.6 or newer):
+
+```sh
+node --experimental-strip-types --test netlify/tests/send-contact-email.test.mjs
+```
 
 The acupuncture and service-detail pages are unavailable in Netlify's
 `production` build context. Their links remain visible in local development and

@@ -38,12 +38,12 @@ export default async function sendContactEmail(
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !from || !to) {
-    console.error(
-      "Missing Netlify email configuration: RESEND_API_KEY, RESEND_FROM_EMAIL, or CONTACT_TO_EMAIL.",
-    );
+  const from =
+    process.env.RESEND_FROM_EMAIL ?? "noreply@lilianne-dorais.com";
+  const to =
+    process.env.CONTACT_TO_EMAIL ?? "lilianne.dorais.ac@hotmail.com";
+  if (!apiKey || !isEmail(from) || !isEmail(to)) {
+    console.error("Missing or invalid Netlify email configuration.");
     return jsonResponse({ error: "Email service is not configured." }, 500);
   }
 
