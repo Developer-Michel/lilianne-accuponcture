@@ -104,18 +104,78 @@ export const translations = {
     benefitsContact: "contact me",
     benefitsDescriptionAfterContact: " and we can discuss it.",
     benefits: [
-      "Digestive issues",
-      "Seasonal allergies & immune system support",
-      "Hormonal imbalances",
-      "Pain & tension",
-      "Stress & anxiety",
-      "Headaches & migraines",
-      "Long COVID",
-      "Pregnancy",
-      "Sleep disorders",
-      "Fatigue",
-      "Support during oncology treatments",
-      "Smoking cessation support",
+      {
+        icon: "activity" as const,
+        title: "Pain and tension",
+        description:
+          "Muscle, joint, or injury-related pain, spasms, and cramps: to soothe inflammation, reduce deep tension, support circulation, and aid recovery.",
+      },
+      {
+        icon: "leaf" as const,
+        title: "Stress and anxiety",
+        description:
+          "Encouraging relaxation, regulating the nervous system, and supporting you through periods of stress, nervousness, or emotional overload.",
+      },
+      {
+        icon: "moon" as const,
+        title: "Sleep disorders",
+        description:
+          "Encouraging more restorative sleep and helping with difficulty falling asleep, waking during the night, restless sleep, and nightmares.",
+      },
+      {
+        icon: "battery" as const,
+        title: "Fatigue",
+        description:
+          "Persistent fatigue, low energy, or physical and mental exhaustion.",
+      },
+      {
+        icon: "brain" as const,
+        title: "Headaches and migraines",
+        description:
+          "Tension headaches, recurring migraines, or pressure behind the eyes: to help reduce the intensity and frequency of everyday episodes.",
+      },
+      {
+        icon: "utensils" as const,
+        title: "Digestive issues",
+        description:
+          "Bloating, reflux, nausea, slow digestion, irregular bowel movements, constipation, or diarrhea.",
+      },
+      {
+        icon: "flower" as const,
+        title: "Hormonal imbalances",
+        description:
+          "Painful periods, PMS, irregular cycles, hot flashes, night sweats, and mood changes related to hormonal fluctuations or menopause.",
+      },
+      {
+        icon: "biohazard" as const,
+        title: "Long COVID",
+        description:
+          "Persistent exhaustion, post-exertional fatigue, brain fog, shortness of breath, widespread pain, headaches, and sleep problems.",
+      },
+      {
+        icon: "baby" as const,
+        title: "Pregnancy",
+        description:
+          "Nausea, lower back pain, fatigue, and preparation for childbirth. Gentle, safe support through every stage of maternity.",
+      },
+      {
+        icon: "ribbon" as const,
+        title: "Support during cancer treatment",
+        description:
+          "Nausea, fatigue, pain, neuropathy, hot flashes, dry mouth, and sleep or digestive problems related to treatment, alongside medical care.",
+      },
+      {
+        icon: "wind" as const,
+        title: "Seasonal allergies and immune system support",
+        description:
+          "Congestion, sneezing, eye irritation, sinus infections, recurring colds, or reduced immune resistance.",
+      },
+      {
+        icon: "cigarette-off" as const,
+        title: "Smoking cessation support",
+        description:
+          "Support when quitting smoking: easing cravings, nervousness, irritability, sleep problems, and increased appetite, while encouraging relaxation.",
+      },
     ],
     benefitsMore: "And more..",
     medicalNote:
@@ -145,8 +205,7 @@ export const translations = {
     practiceLocations: [
       {
         name: "Samiya Centre Bien-être",
-        address:
-          "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
+        address: "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
         mapsUrl:
           "https://www.google.com/maps?geocode=KReXG1luT8lMMbg6sfYsaR1e&daddr=120+Rue+de+Grande-%C3%8Ele,+Salaberry-de-Valleyfield,+QC+J6S+3M6",
         hours: [
@@ -399,19 +458,78 @@ export const translations = {
     benefitsContact: "contacter",
     benefitsDescriptionAfterContact: " et nous pourrons en discuter.",
     benefits: [
-      "Troubles digestifs",
-      "Allergies saisonnières et soutien du système immunitaire",
-      "Déséquilibres hormonaux",
-      "Douleurs et tensions",
-      "Stress et anxiété",
-      "Maux de tête et migraines",
-      "COVID longue",
-      "Grossesse",
-      "Troubles du sommeil",
-
-      "Fatigue",
-      "Soutien lors de traitements oncologiques",
-      "Soutien à l’arrêt tabagique",
+      {
+        icon: "activity" as const,
+        title: "Douleurs et tensions",
+        description:
+          "Douleurs musculaires, articulaires ou liées à une blessure, spasmes et crampes : pour calmer l’inflammation, réduire les tensions profondes, favoriser la circulation et soutenir la récupération.",
+      },
+      {
+        icon: "leaf" as const,
+        title: "Stress et anxiété",
+        description:
+          "Favoriser la détente, réguler le système nerveux et accompagner les périodes de stress, de nervosité ou de surcharge émotionnelle.",
+      },
+      {
+        icon: "moon" as const,
+        title: "Troubles du sommeil",
+        description:
+          "Favoriser un sommeil plus réparateur et accompagner les difficultés d’endormissement, les réveils nocturnes, le sommeil agité et les cauchemars.",
+      },
+      {
+        icon: "battery" as const,
+        title: "Fatigue",
+        description:
+          "Fatigue persistante, baisse d’énergie ou épuisement physique et mental.",
+      },
+      {
+        icon: "brain" as const,
+        title: "Maux de tête et migraines",
+        description:
+          "Céphalées de tension, migraines récurrentes ou pression derrière les yeux : pour diminuer l’intensité et la fréquence des crises au quotidien.",
+      },
+      {
+        icon: "utensils" as const,
+        title: "Troubles digestifs",
+        description:
+          "Ballonnements, reflux, nausée, digestion lente, transit irrégulier, constipation ou diarrhée.",
+      },
+      {
+        icon: "flower" as const,
+        title: "Déséquilibres hormonaux",
+        description:
+          "Règles douloureuses, SPM, cycles irréguliers, bouffées de chaleur, sueurs nocturnes et changements d’humeur liés aux fluctuations hormonales ou à la ménopause.",
+      },
+      {
+        icon: "biohazard" as const,
+        title: "COVID longue",
+        description:
+          "Épuisement persistant, fatigue post-effort, brouillard mental, essoufflement, douleurs diffuses, maux de tête et troubles du sommeil.",
+      },
+      {
+        icon: "baby" as const,
+        title: "Grossesse",
+        description:
+          "Nausées, douleurs lombaires, fatigue et préparation à l’accouchement. Un accompagnement doux et sécuritaire à chaque étape de la maternité.",
+      },
+      {
+        icon: "ribbon" as const,
+        title: "Soutien lors de traitements oncologiques",
+        description:
+          "Nausées, fatigue, douleurs, neuropathies, bouffées de chaleur, sécheresse buccale et troubles du sommeil ou digestifs liés aux traitements, en complément du suivi médical.",
+      },
+      {
+        icon: "wind" as const,
+        title: "Allergies saisonnières et soutien du système immunitaire",
+        description:
+          "Congestion, éternuements, irritation des yeux, sinusites ou rhumes à répétition et baisse de résistance immunitaire.",
+      },
+      {
+        icon: "cigarette-off" as const,
+        title: "Soutien à l’arrêt tabagique",
+        description:
+          "Accompagnement lors de l’arrêt du tabac : apaiser les envies de fumer, la nervosité, l’irritabilité, les troubles du sommeil et les fringales, tout en favorisant la détente.",
+      },
     ],
     benefitsMore: "Et plus encore..",
     medicalNote: "",
@@ -440,8 +558,7 @@ export const translations = {
     practiceLocations: [
       {
         name: "Samiya Centre Bien-être",
-        address:
-          "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
+        address: "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
         mapsUrl:
           "https://www.google.com/maps?geocode=KReXG1luT8lMMbg6sfYsaR1e&daddr=120+Rue+de+Grande-%C3%8Ele,+Salaberry-de-Valleyfield,+QC+J6S+3M6",
         hours: [
@@ -471,9 +588,7 @@ export const translations = {
         address: "320 Chem. Larocque, Salaberry-de-Valleyfield, QC J6T 4S2",
         mapsUrl:
           "https://www.google.com/maps?geocode=KQfu8I7UUclMMV0_8uVHC2te&daddr=320+Chem.+Larocque,+Salaberry-de-Valleyfield,+QC+J6T+4S2",
-        hours: [
-          "Mardi · 10h00 à 13h30 et 14h30 à 17h30 (acupuncture sociale)",
-        ],
+        hours: ["Mardi · 10h00 à 13h30 et 14h30 à 17h30 (acupuncture sociale)"],
         phone: "",
         booking: "online",
       },

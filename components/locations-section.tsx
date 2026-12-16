@@ -57,8 +57,14 @@ export function LocationsSection({ copy }: { copy: Copy }) {
                   ) : (
                     <p>
                       {copy.locationBookingOnlinePrefix}
-                      <a href={BOOKING_URL} target="_blank" rel="noreferrer">
+                      <a
+                        className="location-booking-link"
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {copy.locationBookingOnlineLink}
+                        <ArrowUpRight size={13} aria-hidden="true" />
                       </a>
                       {copy.locationBookingOnlineMiddle}
                       <a href="#contact">{copy.locationBookingContactLink}</a>

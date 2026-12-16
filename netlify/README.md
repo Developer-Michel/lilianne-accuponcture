@@ -12,3 +12,8 @@ Set these environment variables in the Netlify site configuration:
 Keep the API key private. To test the form locally with Netlify Functions, run
 the site through the Netlify CLI (`netlify dev`) and provide the same variables
 in the local environment.
+
+The acupuncture and service-detail pages are unavailable in Netlify's
+`production` build context. Their links remain visible in local development and
+deploy previews. To test the production behavior locally, set `CONTEXT` to
+`production` before building the site.

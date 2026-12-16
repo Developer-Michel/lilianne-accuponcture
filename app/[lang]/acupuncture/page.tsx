@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AcupunctureInfoPage } from "@/components/acupuncture-info-page";
+import { detailPagesEnabled } from "@/lib/page-availability";
 import { translations, type Locale } from "@/lib/translations";
 
 type PageProps = { params: Promise<{ lang: string }> };
@@ -37,6 +38,7 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: PageProps) {
+  if (!detailPagesEnabled) notFound();
   const locale = getLocale((await params).lang);
   if (!locale) notFound();
 

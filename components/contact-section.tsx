@@ -77,7 +77,7 @@ export function ContactSection({
                   {locale === "fr" ? "TÉLÉPHONE" : "PHONE"}
                 </span>
                 <p>
-                  <a href="tel:+18663868722">+1 866-386-8722</a>
+                  <a href="tel:+14503748635">450 374-8635</a>
                 </p>
               </div>
             </div>

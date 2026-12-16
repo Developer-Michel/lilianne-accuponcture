@@ -1,7 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Sprout, Heart, Sun } from "lucide-react";
+import {
+  Activity,
+  ArrowDown,
+  ArrowUpRight,
+  Baby,
+  BatteryLow,
+  Biohazard,
+  Brain,
+  CigaretteOff,
+  Flower2,
+  Heart,
+  HeartPulse,
+  Leaf,
+  Moon,
+  Ribbon,
+  ShieldPlus,
+  Sprout,
+  Sun,
+  Utensils,
+  Wind,
+} from "lucide-react";
 import {
   motion,
   MotionConfig,
@@ -25,6 +45,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { translations, type Locale } from "@/lib/translations";
 import { BOOKING_URL } from "@/lib/links";
+import { detailPagesEnabled } from "@/lib/page-availability";
 
 function Reveal({
   children,
@@ -61,6 +82,22 @@ function Reveal({
   );
 }
 
+const benefitIconComponents = {
+  activity: Activity,
+  leaf: HeartPulse,
+  moon: Moon,
+  battery: BatteryLow,
+  brain: Brain,
+  utensils: Utensils,
+  flower: Flower2,
+  wind: Wind,
+  baby: Baby,
+  ribbon: Ribbon,
+  "heart-pulse": HeartPulse,
+  "cigarette-off": CigaretteOff,
+  biohazard: ShieldPlus,
+} as const;
+
 export function WellnessSite({ locale }: { locale: Locale }) {
   const copy = translations[locale];
   const heroRevealDuration = 1.35;
@@ -72,6 +109,7 @@ export function WellnessSite({ locale }: { locale: Locale }) {
   });
   const heroImageBlur = useMotionTemplate`blur(${heroImageBlurPx}px)`;
   const valueIcons = [Sprout, Heart, Sun];
+  const ServiceCardLink = detailPagesEnabled ? "a" : "div";
   // useEffect(() => {
   //   if (!window.location.hash) return;
   //   const { pathname, search } = window.location;
@@ -194,10 +232,12 @@ export function WellnessSite({ locale }: { locale: Locale }) {
               {copy.introBody2 && (
                 <p className="body-copy">{copy.introBody2}</p>
               )}
-              <a href={`/${locale}/acupuncture`} className="text-link">
-                {copy.introLink}
-                <ArrowUpRight size={16} />
-              </a>
+              {detailPagesEnabled && (
+                <a href={`/${locale}/acupuncture`} className="text-link">
+                  {copy.introLink}
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
             </Reveal>
           </div>
         </section>
@@ -247,13 +287,24 @@ export function WellnessSite({ locale }: { locale: Locale }) {
             </Reveal>
             <div className="benefits-grid">
               {copy.benefits.map((benefit, index) => {
+                const BenefitIcon = benefitIconComponents[benefit.icon];
                 return (
                   <Reveal
                     className="benefit"
-                    key={benefit}
+                    key={benefit.title}
                     delay={(index % 3) * 0.06}
                   >
-                    <h3>{benefit}</h3>
+                    <h3>
+                      <span className="benefit-icon-wrap" aria-hidden="true">
+                        <BenefitIcon
+                          className="benefit-icon"
+                          size={22}
+                          strokeWidth={2}
+                        />
+                      </span>
+                      <span>{benefit.title}</span>
+                    </h3>
+                    <p>{benefit.description}</p>
                   </Reveal>
                 );
               })}
@@ -279,8 +330,8 @@ export function WellnessSite({ locale }: { locale: Locale }) {
             <div className="service-cards">
               {copy.serviceOfferings.map((service, index) => (
                 <Reveal className="service-card" key={service.title}>
-                  <a
-                    href={`/${locale}/services/${service.id}`}
+                  <ServiceCardLink
+                    href={detailPagesEnabled ? `/${locale}/services/${service.id}` : undefined}
                     className="service-card-link"
                   >
                     <div className="service-card-image image-wrap">
@@ -319,10 +370,12 @@ export function WellnessSite({ locale }: { locale: Locale }) {
                         ))}
                       </div>
                     </div>
-                    <div className="service-card-hover">
-                      <span className="learn-more-text">{copy.learnMore}</span>
-                    </div>
-                  </a>
+                    {detailPagesEnabled && (
+                      <div className="service-card-hover">
+                        <span className="learn-more-text">{copy.learnMore}</span>
+                      </div>
+                    )}
+                  </ServiceCardLink>
                   <div className="service-actions">
                     <a
                       href={BOOKING_URL}
@@ -333,13 +386,15 @@ export function WellnessSite({ locale }: { locale: Locale }) {
                       {copy.book}
                       <ArrowUpRight size={16} />
                     </a>
-                    <a
-                      href={`/${locale}/services/${service.id}`}
-                      className="service-card-learn-more text-link"
-                    >
-                      {copy.learnMore}
-                      <ArrowUpRight size={16} />
-                    </a>
+                    {detailPagesEnabled && (
+                      <a
+                        href={`/${locale}/services/${service.id}`}
+                        className="service-card-learn-more text-link"
+                      >
+                        {copy.learnMore}
+                        <ArrowUpRight size={16} />
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               ))}

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_DETAIL_PAGES_ENABLED: process.env.CONTEXT === 'production' ? 'false' : 'true',
+  },
   experimental: {
     agentUpgrade: 'security',
   },

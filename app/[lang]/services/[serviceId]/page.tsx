@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailPage } from "@/components/service-detail-page";
+import { detailPagesEnabled } from "@/lib/page-availability";
 import { translations, type Locale } from "@/lib/translations";
 
 type PageProps = { params: Promise<{ lang: string; serviceId: string }> };
@@ -55,6 +56,7 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: PageProps) {
+  if (!detailPagesEnabled) notFound();
   const { lang, serviceId } = await params;
   const locale = getLocale(lang);
   if (!locale || !isValidServiceId(serviceId)) notFound();

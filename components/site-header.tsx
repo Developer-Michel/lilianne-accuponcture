@@ -7,6 +7,7 @@ import { ArrowUpRight, CalendarIcon, ChevronDown, Menu, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BOOKING_URL } from "@/lib/links";
+import { detailPagesEnabled } from "@/lib/page-availability";
 import type { Copy, Locale } from "@/lib/translations";
 
 export const navIds = [
@@ -124,7 +125,7 @@ export function SiteHeader({ copy, locale }: { copy: Copy; locale: Locale }) {
       : {};
     return copy.nav.map((text, index) => {
       const id = navIds[index];
-      if (id === "treatments") {
+      if (id === "treatments" && detailPagesEnabled) {
         return (
           <details key={id} className="nav-more" {...hoverProps}>
             <summary className="nav-link">
