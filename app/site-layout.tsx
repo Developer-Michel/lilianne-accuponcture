@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -14,9 +15,8 @@ const sans = DM_Sans({
   variable: "--font-body",
   display: "swap",
 });
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Lilianne Acupuncture",
     template: "%s | Lilianne Acupuncture",
@@ -44,14 +44,16 @@ export const viewport: Viewport = {
   themeColor: "#FAF9F6",
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
+  lang,
 }: Readonly<{
   children: React.ReactNode;
+  lang: "en" | "fr";
 }>) {
   return (
     <html
-      lang="en"
+      lang={lang}
       className={`${serif.variable} ${sans.variable}`}
       suppressHydrationWarning
     >

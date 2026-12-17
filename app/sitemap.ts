@@ -1,20 +1,19 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { detailPagesEnabled } from "@/lib/page-availability";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${siteUrl}/fr` },
-    { url: `${siteUrl}/en` },
+    { url: `${SITE_URL}/fr` },
+    { url: `${SITE_URL}/en` },
     ...(detailPagesEnabled
       ? [
-          { url: `${siteUrl}/fr/acupuncture` },
-          { url: `${siteUrl}/en/acupuncture` },
+          { url: `${SITE_URL}/fr/acupuncture` },
+          { url: `${SITE_URL}/en/acupuncture` },
         ]
       : []),
-    { url: `${siteUrl}/fr/privacy` },
-    { url: `${siteUrl}/en/privacy` },
+    { url: `${SITE_URL}/fr/privacy` },
+    { url: `${SITE_URL}/en/privacy` },
   ];
 }

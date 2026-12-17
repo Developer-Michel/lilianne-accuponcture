@@ -31,3 +31,13 @@ The acupuncture and service-detail pages are unavailable in Netlify's
 `production` build context. Their links remain visible in local development and
 deploy previews. To test the production behavior locally, set `CONTEXT` to
 `production` before building the site.
+
+## Search metadata
+
+Set `NEXT_PUBLIC_SITE_URL` to `https://lilianne-dorais.com` in the Netlify
+production build environment. The production default is the same address, and
+the `www.lilianne-dorais.com` hostname is normalized to the non-`www` host.
+Use the deploy's own origin in non-production environments when needed.
+
+After a production-context build with that site URL, run
+`node --test tests/seo.test.mjs` to check the generated SEO metadata and routes.

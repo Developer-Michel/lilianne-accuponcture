@@ -1,3 +1,5 @@
+import { formatPracticeAddress, practiceAddresses } from "@/lib/practice-addresses";
+
 export type Locale = "en" | "fr";
 
 export const translations = {
@@ -204,8 +206,10 @@ export const translations = {
     locationBookingDirectSuffix: ".",
     practiceLocations: [
       {
+        id: "samiya",
         name: "Samiya Centre Bien-être",
-        address: "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
+        address: formatPracticeAddress(practiceAddresses.samiya),
+        addressDetails: practiceAddresses.samiya,
         mapsUrl:
           "https://www.google.com/maps?geocode=KReXG1luT8lMMbg6sfYsaR1e&daddr=120+Rue+de+Grande-%C3%8Ele,+Salaberry-de-Valleyfield,+QC+J6S+3M6",
         hours: [
@@ -217,9 +221,10 @@ export const translations = {
         booking: "online",
       },
       {
+        id: "action-sport",
         name: "Action Sport Physio",
-        address:
-          "1020 Bd Monseigneur-Langlois #210, Salaberry-de-Valleyfield, QC J6S 0M2",
+        address: formatPracticeAddress(practiceAddresses.actionSport),
+        addressDetails: practiceAddresses.actionSport,
         mapsUrl:
           "https://www.google.com/maps?geocode=KYlaofEsUMlMMSk4cqZIo2-A&daddr=1020+Bd+Monseigneur-Langlois+%23210,+Salaberry-de-Valleyfield,+QC+J6S+0M2",
         hours: [
@@ -231,8 +236,10 @@ export const translations = {
         booking: "direct",
       },
       {
+        id: "ovpac",
         name: "OVPAC",
-        address: "320 Chem. Larocque, Salaberry-de-Valleyfield, QC J6T 4S2",
+        address: formatPracticeAddress(practiceAddresses.ovpac),
+        addressDetails: practiceAddresses.ovpac,
         mapsUrl:
           "https://www.google.com/maps?geocode=KQfu8I7UUclMMV0_8uVHC2te&daddr=320+Chem.+Larocque,+Salaberry-de-Valleyfield,+QC+J6T+4S2",
         hours: [
@@ -557,8 +564,10 @@ export const translations = {
     locationBookingDirectSuffix: ".",
     practiceLocations: [
       {
+        id: "samiya",
         name: "Samiya Centre Bien-être",
-        address: "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
+        address: formatPracticeAddress(practiceAddresses.samiya),
+        addressDetails: practiceAddresses.samiya,
         mapsUrl:
           "https://www.google.com/maps?geocode=KReXG1luT8lMMbg6sfYsaR1e&daddr=120+Rue+de+Grande-%C3%8Ele,+Salaberry-de-Valleyfield,+QC+J6S+3M6",
         hours: [
@@ -570,9 +579,10 @@ export const translations = {
         booking: "online",
       },
       {
+        id: "action-sport",
         name: "Action Sport Physio",
-        address:
-          "1020 Bd Monseigneur-Langlois #210, Salaberry-de-Valleyfield, QC J6S 0M2",
+        address: formatPracticeAddress(practiceAddresses.actionSport),
+        addressDetails: practiceAddresses.actionSport,
         mapsUrl:
           "https://www.google.com/maps?geocode=KYlaofEsUMlMMSk4cqZIo2-A&daddr=1020+Bd+Monseigneur-Langlois+%23210,+Salaberry-de-Valleyfield,+QC+J6S+0M2",
         hours: [
@@ -584,8 +594,10 @@ export const translations = {
         booking: "direct",
       },
       {
+        id: "ovpac",
         name: "OVPAC",
-        address: "320 Chem. Larocque, Salaberry-de-Valleyfield, QC J6T 4S2",
+        address: formatPracticeAddress(practiceAddresses.ovpac),
+        addressDetails: practiceAddresses.ovpac,
         mapsUrl:
           "https://www.google.com/maps?geocode=KQfu8I7UUclMMV0_8uVHC2te&daddr=320+Chem.+Larocque,+Salaberry-de-Valleyfield,+QC+J6T+4S2",
         hours: ["Mardi · 10h00 à 13h30 et 14h30 à 17h30 (acupuncture sociale)"],

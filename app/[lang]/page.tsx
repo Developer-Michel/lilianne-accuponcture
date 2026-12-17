@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WellnessSite } from "@/components/wellness-site";
+import { SITE_URL } from "@/lib/site-url";
 import { translations, type Locale } from "@/lib/translations";
 
 type PageProps = { params: Promise<{ lang: string }> };
@@ -92,5 +93,28 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps) {
   const locale = getLocale((await params).lang);
   if (!locale) notFound();
-  return <WellnessSite locale={locale} />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": translations[locale].practiceLocations.map((location) => ({
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#${location.id}`,
+      name: `Lilianne Dorais - ${location.name}`,
+      url: `${SITE_URL}/${locale}`,
+      address: {
+        "@type": "PostalAddress",
+        ...location.addressDetails,
+      },
+    })),
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <WellnessSite locale={locale} />
+    </>
+  );
 }
