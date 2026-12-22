@@ -9,6 +9,7 @@ import {
   BatteryLow,
   Biohazard,
   Brain,
+  ChevronDown,
   CigaretteOff,
   Flower2,
   Heart,
@@ -35,17 +36,12 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactSection } from "@/components/contact-section";
 import { LocationsSection } from "@/components/locations-section";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { translations, type Locale } from "@/lib/translations";
 import { BOOKING_URL } from "@/lib/links";
 import { detailPagesEnabled } from "@/lib/page-availability";
+import { siteImages } from "@/lib/site-images.mjs";
 
 function Reveal({
   children,
@@ -53,21 +49,25 @@ function Reveal({
   delay = 0,
   fromLeft = false,
   duration,
+  initialOpacity = 1,
+  animate = true,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   fromLeft?: boolean;
   duration?: number;
+  initialOpacity?: number;
+  animate?: boolean;
 }) {
   const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
       initial={
-        reduced
+        reduced || !animate
           ? false
-          : { opacity: 0, x: fromLeft ? -28 : 0, y: fromLeft ? 0 : 22 }
+          : { opacity: initialOpacity, x: fromLeft ? -12 : 0, y: fromLeft ? 0 : 8 }
       }
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -130,10 +130,10 @@ export function WellnessSite({ locale }: { locale: Locale }) {
             }}
           >
             <Image
-              src="/images/hero-background.png"
+              src={siteImages.hero}
               alt={copy.heroImageAlt}
               fill
-              priority
+              preload
               sizes="100vw"
               className="hero-image"
             />
@@ -155,6 +155,7 @@ export function WellnessSite({ locale }: { locale: Locale }) {
               delay={0.08}
               className="hero-title"
               duration={heroRevealDuration}
+              animate={false}
             >
               <h1 style={{ width: "100%" }}>
                 <span>{copy.heroTitle}</span>
@@ -164,13 +165,14 @@ export function WellnessSite({ locale }: { locale: Locale }) {
                 </span>
               </h1>
             </Reveal>
-            <Reveal delay={0.16} duration={heroRevealDuration}>
+            <Reveal delay={0.16} duration={heroRevealDuration} animate={false}>
               <p className="hero-description">{copy.heroDescription}</p>
             </Reveal>
             <Reveal
               delay={0.24}
               className="hero-actions"
               duration={heroRevealDuration}
+              animate={false}
             >
               <a
                 href={BOOKING_URL}
@@ -210,9 +212,9 @@ export function WellnessSite({ locale }: { locale: Locale }) {
           className="section-pad approach-section background-cover-full"
         >
           <div className="container approach-grid">
-            <Reveal className="approach-image image-wrap">
+            <Reveal className="approach-image image-wrap" initialOpacity={0.25}>
               <Image
-                src="/images/lilianne-treatment2.jpg"
+                src={siteImages.treatment}
                 alt={copy.treatmentAlt}
                 fill
                 sizes="(max-width: 767px) calc(100vw - 44px), 45vw"
@@ -259,10 +261,10 @@ export function WellnessSite({ locale }: { locale: Locale }) {
                 <p className="body-copy">{copy.practitionerBody2}</p>
               )}
             </Reveal>
-            <Reveal className="practitioner-profile">
+            <Reveal className="practitioner-profile" initialOpacity={0.25}>
               <div className="practitioner-portrait image-wrap">
                 <Image
-                  src="/images/lilianne-portrait.jpg"
+                  src={siteImages.portrait}
                   alt={copy.portraitAlt}
                   fill
                   sizes="(max-width: 767px) 320px, 40vw"
@@ -406,41 +408,44 @@ export function WellnessSite({ locale }: { locale: Locale }) {
 
         <section id="faq" className="section-pad faq-section background-cover">
           <div className="container faq-grid">
-            <Reveal fromLeft>
+            <div>
               <h2>{copy.faqTitle}</h2>
               <p className="faq-contact-prompt">{copy.faqContactPrompt}</p>
               {/* <p className="faq-decoration" aria-hidden="true">
                 ?
               </p> */}
-            </Reveal>
+            </div>
 
-            <Accordion>
-              {copy.faqs.map(([question, answer], index) => (
-                <Reveal key={index} delay={index * 0.1}>
-                  <AccordionItem value={`faq-${index}`}>
-                    <AccordionTrigger>{question}</AccordionTrigger>
-                    <AccordionContent>
-                      {typeof answer === "string" ? (
-                        <p>{answer}</p>
-                      ) : (
-                        <p>
-                          {answer.text}
-                          <a
-                            href={answer.href}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {answer.linkText}
-                          </a>
-                          . {answer.phoneText}
-                          <a href={answer.phoneHref}>{answer.phoneDisplay}</a>.
-                        </p>
-                      )}
-                    </AccordionContent>
-                  </AccordionItem>
-                </Reveal>
+            <div className="faq-items">
+              {copy.faqs.map(([question, answer]) => (
+                <details className="faq-item" name="faq" key={question}>
+                  <summary data-slot="accordion-trigger">
+                    <h3>
+                      {question}
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </h3>
+                  </summary>
+                  <div data-slot="accordion-content">
+                    {typeof answer === "string" ? (
+                      <p>{answer}</p>
+                    ) : (
+                      <p>
+                        {answer.text}
+                        <a
+                          href={answer.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {answer.linkText}
+                        </a>
+                        . {answer.phoneText}
+                        <a href={answer.phoneHref}>{answer.phoneDisplay}</a>.
+                      </p>
+                    )}
+                  </div>
+                </details>
               ))}
-            </Accordion>
+            </div>
           </div>
         </section>
         <LocationsSection copy={copy} />

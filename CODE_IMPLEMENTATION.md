@@ -169,7 +169,7 @@
       id: "private-acupuncture",
       title: "Private acupuncture",
       description: "Individual care in a calm setting, tailored to your needs.",
-      image: "/images/acupuncture-private.jpg",
+      image: "/images/acupuncture-privee-valleyfield.jpg",
       imageAlt: "Acupuncturist providing a private treatment",
       priceGroups: [
         {
@@ -202,7 +202,7 @@
       id: "acupuncture-privee",
       title: "Acupuncture privée",
       description: "Un accompagnement individuel dans un espace calme, adapté à vos besoins.",
-      image: "/images/acupuncture-private.jpg",
+      image: "/images/acupuncture-privee-valleyfield.jpg",
       imageAlt: "Une acupuncteure offrant un traitement privé",
       priceGroups: [
         {

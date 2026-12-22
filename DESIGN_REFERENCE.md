@@ -346,6 +346,13 @@ On Link Tap: Open booking URL in new tab
 - Alt text on images
 - Proper heading hierarchy
 
+### Site image SEO
+
+- Keep descriptive, lowercase, hyphenated names in `public/images/` and centralize their URLs in `lib/site-images.mjs`.
+- Keep localized alt text in `lib/translations.ts`; describe the subject and leave the logo text localized.
+- The homepage social preview is a 1200 × 630 JPG derived from the portrait; the full portrait remains the business image in structured data.
+- Keep permanent redirects for renamed images in `lib/site-images.mjs` so existing URLs and indexed images continue to resolve.
+
 ✅ **Touch Support**
 - Touch-friendly target sizes
 - No hover-dependent functionality on mobile

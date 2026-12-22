@@ -1,3 +1,5 @@
+import { siteImageRedirects } from './lib/site-images.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
@@ -5,6 +7,13 @@ const nextConfig = {
   },
   experimental: {
     agentUpgrade: 'security',
+  },
+  async redirects() {
+    return Object.entries(siteImageRedirects).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
   },
   async headers() {
     return [{

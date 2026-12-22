@@ -11,7 +11,12 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { BOOKING_URL } from "@/lib/links";
+import {
+  BOOKING_URL,
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_DISPLAY,
+} from "@/lib/links";
 import type { Copy, Locale } from "@/lib/translations";
 
 type SubmissionStatus = "idle" | "sending" | "success" | "error";
@@ -77,7 +82,7 @@ export function ContactSection({
                   {locale === "fr" ? "TÉLÉPHONE" : "PHONE"}
                 </span>
                 <p>
-                  <a href="tel:+14503748635">450 374-8635</a>
+                  <a href={`tel:${BUSINESS_PHONE}`}>{BUSINESS_PHONE_DISPLAY}</a>
                 </p>
               </div>
             </div>
@@ -88,8 +93,8 @@ export function ContactSection({
                   {locale === "fr" ? "COURRIEL" : "EMAIL"}
                 </span>
                 <p>
-                  <a href="mailto:lilianne.dorais.ac@hotmail.com">
-                    lilianne.dorais.ac@hotmail.com
+                  <a href={`mailto:${BUSINESS_EMAIL}`}>
+                    {BUSINESS_EMAIL}
                   </a>
                 </p>
               </div>

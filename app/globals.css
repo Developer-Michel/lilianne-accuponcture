@@ -1670,21 +1670,62 @@ a.service-card-link {
   font-size: 16px;
   line-height: 1.7;
 }
+.faq-items {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+.faq-item:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
 .faq-section [data-slot="accordion-trigger"] {
+  display: block;
   padding-block: 24px;
   font-size: 16px;
   font-weight: 400;
   font-family: var(--font-body), sans-serif;
   line-height: 1.75;
   border-radius: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-section [data-slot="accordion-trigger"]::-webkit-details-marker {
+  display: none;
+}
+.faq-section [data-slot="accordion-trigger"]:hover {
+  text-decoration: underline;
+}
+.faq-section [data-slot="accordion-trigger"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.faq-section [data-slot="accordion-trigger"] h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font: inherit;
+}
+.faq-section [data-slot="accordion-trigger"] svg {
+  flex-shrink: 0;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+}
+.faq-item[open] [data-slot="accordion-trigger"] svg {
+  transform: rotate(180deg);
 }
 .faq-section [data-slot="accordion-content"] {
+  overflow: hidden;
   font-size: 16px;
   line-height: 1.75;
   color: var(--muted-foreground);
 }
 .faq-section [data-slot="accordion-content"] p {
   padding-bottom: 15px;
+}
+.faq-section [data-slot="accordion-content"] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .contact-section {
   background: #eaf0e3;

@@ -16,7 +16,7 @@ export function SiteFooter({
         <div className="footer-main">
           <div>
             <a href={homeHref} aria-label={copy.homeLabel}>
-              <Brand subtitle={copy.brandSubtitle} />
+              <Brand subtitle={copy.brandSubtitle} logoAlt={copy.logoAlt} />
             </a>
             <p>{copy.footerLine}</p>
           </div>

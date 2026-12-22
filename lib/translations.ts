@@ -1,13 +1,25 @@
 import { formatPracticeAddress, practiceAddresses } from "@/lib/practice-addresses";
+import { siteImages } from "@/lib/site-images.mjs";
+import { BUSINESS_EMAIL, BUSINESS_PHONE_DISPLAY } from "@/lib/links";
 
 export type Locale = "en" | "fr";
 
 export const translations = {
   en: {
-    metaTitle: "Lilianne Acupuncture — Acupuncture in Valleyfield",
+    metaTitle: "Acupuncture in Valleyfield | Lilianne Dorais",
     metaDescription:
-      "Acupuncture in Valleyfield with thoughtful, personalized care in a peaceful space. Available in English and French.",
+      "Acupuncture in Salaberry-de-Valleyfield with Lilianne Dorais. Personalized private and social sessions in French and English. Call 450 374-8635.",
+    metaKeywords: [
+      "acupuncture Valleyfield",
+      "acupuncture Salaberry-de-Valleyfield",
+      "acupuncturist Valleyfield",
+      "private acupuncture",
+      "social acupuncture",
+      "Lilianne Dorais",
+      "acupuncture Quebec",
+    ],
     brandSubtitle: "ACUPUNCTURE",
+    logoAlt: "Lilianne Dorais acupuncture logo",
     nav: [
       "Acupuncture",
 
@@ -30,7 +42,7 @@ export const translations = {
       "Thoughtful acupuncture. Individual care. A quiet space to restore your balance, at your own pace.",
     heroFootnote: "Rooted in tradition. Centered on you.",
     heroImageAlt:
-      "Sunlight falling on soft olive leaves and a natural ceramic vase",
+      "Soft sunlight on olive leaves and a ceramic vase",
     imageNote: "ROOM TO BREATHE, SPACE TO BE.",
     scroll: "TAKE A MOMENT. EXPLORE.",
     values: [
@@ -98,7 +110,7 @@ export const translations = {
       ],
     },
     treatmentAlt:
-      "Lilianne carefully placing acupuncture needles during a back treatment",
+      "Lilianne Dorais placing acupuncture needles during a back treatment",
     benefitsEyebrow: "SUPPORT FOR YOUR EVERYDAY",
     benefitsTitle: "Common reasons to consult",
     benefitsDescriptionBeforeContact:
@@ -189,13 +201,15 @@ export const translations = {
       "This is a practice built around you, not a one-size-fits-all treatment. Each visit begins with a conversation, making room for your questions, your comfort, and the things that matter to you.",
     practitionerBody2:
       "A thoughtful, collaborative approach. An unhurried environment. And care that meets you where you are.",
-    portraitAlt: "Lilianne smiling, seated beside plants in a softly lit room",
+    portraitAlt: "Lilianne Dorais, acupuncturist in Valleyfield, seated beside plants",
+    shareImageAlt: "Portrait of Lilianne Dorais, acupuncturist in Salaberry-de-Valleyfield",
     hoursLocationsEyebrow: "LOCATION & AVAILABILITY",
     hoursLocationsTitle: "Hours & locations",
     locationAddressLabel: "ADDRESS",
     locationHoursLabel: "HOURS",
     locationBookingLabel: "BOOKING",
     locationMapLink: "View on Google Maps",
+    locationGoogleProfileLink: "View Lilianne’s Google Business Profile",
     locationBookingOnlinePrefix: "Book online via ",
     locationBookingOnlineLink: "Go Rendez-vous",
     locationBookingOnlineMiddle: " or ",
@@ -257,8 +271,8 @@ export const translations = {
         title: "Private acupuncture",
         description:
           "Individual care in a calm setting, tailored to your needs.",
-        image: "/images/acupuncture-private.jpg",
-        imageAlt: "Acupuncturist providing a private treatment",
+        image: siteImages.private,
+        imageAlt: "An acupuncturist providing a private acupuncture treatment",
         priceGroups: [
           {
             title: "Regular rates",
@@ -280,8 +294,8 @@ export const translations = {
         id: "social-acupuncture",
         title: "Social acupuncture",
         description: "Acupuncture offered in a shared, welcoming space.",
-        image: "/images/acupuncture-social.jpg",
-        imageAlt: "Acupuncture in a shared treatment space",
+        image: siteImages.social,
+        imageAlt: "A social acupuncture session in a shared treatment space",
         priceGroups: [
           {
             title: "Regular rate",
@@ -341,7 +355,7 @@ export const translations = {
     contactLabels: ["VISIT", "GET IN TOUCH", "OPENING HOURS"],
     contactDetails: [
       "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
-      "Phone: 450 374-8635 · Email to be added",
+      `Phone: ${BUSINESS_PHONE_DISPLAY} · Email: ${BUSINESS_EMAIL}`,
       "By appointment · hours to be confirmed",
     ],
     name: "Your name",
@@ -365,10 +379,20 @@ export const translations = {
     footerNote: "Salaberry-de-Valleyfield",
   },
   fr: {
-    metaTitle: "Lilianne Acupuncture — Acupuncture à Valleyfield",
+    metaTitle: "Acupuncture à Valleyfield | Lilianne Dorais",
     metaDescription:
-      "Acupuncture à Valleyfield avec des soins attentionnés et personnalisés dans un espace paisible. En français et en anglais.",
+      "Acupuncture à Salaberry-de-Valleyfield avec Lilianne Dorais. Soins personnalisés en privé ou en groupe, en français et en anglais. 450 374-8635.",
+    metaKeywords: [
+      "acupuncture Valleyfield",
+      "acupuncture Salaberry-de-Valleyfield",
+      "acupuncteure Valleyfield",
+      "acupuncture privée",
+      "acupuncture sociale",
+      "Lilianne Dorais",
+      "acupuncture Québec",
+    ],
     brandSubtitle: "ACUPUNCTURE",
+    logoAlt: "Logo de Lilianne Dorais, acupuncture",
     nav: [
       "L’acupuncture",
       "Mon approche",
@@ -390,7 +414,7 @@ export const translations = {
       "Des soins personnalisés, adaptés à votre réalité, dans la douceur et la bienveillance",
     heroFootnote: "Ancrés dans la tradition. Centrés sur vous.",
     heroImageAlt:
-      "La lumière du soleil sur de délicates feuilles d’olivier et un vase en céramique",
+      "Lumière douce sur des feuilles d’olivier et un vase en céramique",
     imageNote: "UN SOUFFLE. UN ESPACE POUR SOI.",
     scroll: "PRENEZ UN INSTANT. EXPLOREZ.",
     values: [
@@ -457,7 +481,7 @@ export const translations = {
       ],
     },
     treatmentAlt:
-      "Lilianne posant délicatement des aiguilles d’acupuncture lors d’un soin du dos",
+      "Lilianne Dorais posant des aiguilles d’acupuncture lors d’un soin du dos",
     benefitsEyebrow: "UN SOUTIEN AU QUOTIDIEN",
     benefitsTitle: "Raisons fréquentes de consulter",
     benefitsDescriptionBeforeContact:
@@ -547,13 +571,15 @@ export const translations = {
       "En tant que membre de l’Ordre des acupuncteurs du Québec, j’adopte une approche attentive qui relie le bien-être physique et émotionnel. Plutôt que de concentrer le traitement sur une seule partie du corps, je prends le temps, lors de chaque séance, d'observer comment vous fonctionnez dans votre globalité. Cette vue d'ensemble me permet de mieux comprendre ce qui déclenche vos inconforts et de vous apporter un soulagement durable au quotidien.",
     practitionerBody2: "",
     portraitAlt:
-      "Lilianne souriante, assise près de plantes dans une pièce baignée de lumière douce",
+      "Lilianne Dorais, acupuncteure à Valleyfield, assise près de plantes",
+    shareImageAlt: "Portrait de Lilianne Dorais, acupuncteure à Salaberry-de-Valleyfield",
     hoursLocationsEyebrow: "LIEUX & DISPONIBILITÉS",
     hoursLocationsTitle: "Horaire & lieux de pratique",
     locationAddressLabel: "ADRESSE",
     locationHoursLabel: "HORAIRES",
     locationBookingLabel: "RENDEZ-VOUS",
     locationMapLink: "Voir sur Google Maps",
+    locationGoogleProfileLink: "Voir la fiche Google de Lilianne",
     locationBookingOnlinePrefix: "Réservez en ligne via ",
     locationBookingOnlineLink: "Go Rendez-vous",
     locationBookingOnlineMiddle: " ou ",
@@ -613,8 +639,8 @@ export const translations = {
         title: "Acupuncture privée",
         description:
           "Un accompagnement individuel dans un espace calme, adapté à vos besoins.",
-        image: "/images/acupuncture-private.jpg",
-        imageAlt: "Une acupuncteure offrant un traitement privé",
+        image: siteImages.private,
+        imageAlt: "Une acupuncteure offrant un traitement d’acupuncture privée",
         priceGroups: [
           {
             title: "Tarifs réguliers",
@@ -637,8 +663,8 @@ export const translations = {
         title: "Acupuncture sociale",
         description:
           "Des séances d’acupuncture dans un espace partagé et accueillant.",
-        image: "/images/acupuncture-social.jpg",
-        imageAlt: "Une séance d’acupuncture dans un espace partagé",
+        image: siteImages.social,
+        imageAlt: "Une séance d’acupuncture sociale dans un espace partagé",
         priceGroups: [
           {
             title: "Tarif régulier",
@@ -713,7 +739,7 @@ export const translations = {
     contactLabels: ["NOUS TROUVER", "NOUS CONTACTER", "HORAIRES"],
     contactDetails: [
       "120 Rue de Grande-Île, Salaberry-de-Valleyfield, QC J6S 3M6",
-      "Téléphone : 450 374-8635 · Courriel à compléter",
+      `Téléphone : ${BUSINESS_PHONE_DISPLAY} · Courriel : ${BUSINESS_EMAIL}`,
       "Sur rendez-vous · horaires à confirmer",
     ],
     name: "Votre nom",

@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BOOKING_URL } from "@/lib/links";
 import { detailPagesEnabled } from "@/lib/page-availability";
+import { siteImages } from "@/lib/site-images.mjs";
 import type { Copy, Locale } from "@/lib/translations";
 
 export const navIds = [
@@ -18,16 +19,16 @@ export const navIds = [
   "infos",
 ];
 
-export function Brand({ subtitle }: { subtitle: string }) {
+export function Brand({ subtitle, logoAlt }: { subtitle: string; logoAlt: string }) {
   return (
     <span className="brand">
       <span className="brand-logo">
         <Image
-          src="/images/logo.png"
-          alt="Lilianne Acupuncture logo"
-          width={1080}
-          height={1080}
-          sizes="130px"
+          src={siteImages.logo}
+          alt={logoAlt}
+          width={256}
+          height={256}
+          sizes="100px"
         />
       </span>
       <span>
@@ -216,7 +217,7 @@ export function SiteHeader({ copy, locale }: { copy: Copy; locale: Locale }) {
                 : "Lilianne Acupuncture — home"
             }
           >
-            <Brand subtitle={copy.brandSubtitle} />
+            <Brand subtitle={copy.brandSubtitle} logoAlt={copy.logoAlt} />
           </a>
           <nav
             className="desktop-nav"

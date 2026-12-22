@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, CalendarCheck, Clock3, MapPin } from "lucide-react";
 import type { Copy } from "@/lib/translations";
-import { BOOKING_URL } from "@/lib/links";
+import { BOOKING_URL, GOOGLE_BUSINESS_URL } from "@/lib/links";
 
 export function LocationsSection({ copy }: { copy: Copy }) {
   return (
@@ -29,6 +29,17 @@ export function LocationsSection({ copy }: { copy: Copy }) {
                     {copy.locationMapLink}
                     <ArrowUpRight size={14} />
                   </a>
+                  {location.id === "samiya" && (
+                    <a
+                      className="text-link location-map-link"
+                      href={GOOGLE_BUSINESS_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {copy.locationGoogleProfileLink}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="location-detail">
